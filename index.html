@@ -60,7 +60,7 @@ const CONFIG={
   // oa = Basic ID ของ LINE OA โครงการนั้น, theme = สีของโครงการ, คำตอบแยกแท็บในชีตตาม short
   PROJECTS:{
     sai4:{
-      name:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',short:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',oa:'@siammasterpiece',
+      name:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',short:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',staff:['แตงโม','กระแต'],oa:'@siammasterpiece',
       logo:'assets/sai4-logo.png',photo:'assets/sai4-house.jpg',header:'A', // header: 'A' = โลโก้, 'B' = รูปบ้าน
       phone:'082-315-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
       types:['บ้านเดี่ยว','บ้านแฝด'],
@@ -68,7 +68,7 @@ const CONFIG={
       likes:['ระบบกรองฝุ่น PM 2.5 และกรองน้ำทั้งหลัง','คลับเฮาส์และสระว่ายน้ำระบบเกลือ','ฟิตเนสและ Co-Working 24 ชม.','แบบบ้าน Modern Classic Luxury','ทำเลการเดินทาง','ราคาและโปรโมชัน']
     },
     rama3:{
-      name:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',title:['เบอร์ลิงตัน คอลเล็กชัน','สุขสวัสดิ์-พระราม 3'],short:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',oa:'@burlington',
+      name:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',title:['เบอร์ลิงตัน คอลเล็กชัน','สุขสวัสดิ์-พระราม 3'],short:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',staff:['เบียร์','เต้ย','อิ๋ว','กระแต'],oa:'@burlington',
       logo:'assets/burlington-logo.png',photo:'assets/phutthabucha-photo.jpg',header:'A',
       phone:'083-912-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
       types:['บ้านแฝด THEODORE','ทาวน์โฮม CAMBRIDGE','ทาวน์โฮม BIRMINGHAM','ทาวน์โฮม HAMPTON','ยังไม่แน่ใจ'],
@@ -76,7 +76,7 @@ const CONFIG={
       likes:['Club House ฟิตเนส ห้องอเนกประสงค์ 24 ชม.','บ้านปลอดฝุ่น ระบบเติมอากาศกรอง PM','Smart Home คุมผ่านมือถือ','เพดานสูงสุด 3.8 ม.','รปภ. 24 ชม.','ใกล้รถไฟฟ้าสายสีม่วง สถานีบางปะกอก','ราคาและโปรโมชัน']
     },
     phutthabucha:{
-      name:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',short:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',oa:'@burlington',
+      name:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',short:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',staff:['เบียร์','เต้ย','อิ๋ว','กระแต'],oa:'@burlington',
       logo:'assets/burlington-logo.png',photo:'assets/phutthabucha-photo.jpg',header:'A',
       phone:'083-912-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
       types:['อาคารพาณิชย์ SHOPHOUSE','ทาวน์โฮม CAMBRIDGE','ทาวน์โฮม BIRMINGHAM','ทาวน์โฮม HAMPTON','ยังไม่แน่ใจ'],
@@ -101,7 +101,7 @@ const Q=[
  {id:'contactBy',t:'สะดวกให้ติดต่อกลับทางไหน',ty:'multi',o:['LINE','โทรศัพท์']},
  {id:'likes',t:'ชอบอะไรในโครงการนี้',n:'เลือกได้หลายข้อ',ty:'multi',o:'likes'},
  {id:'note',t:'ความประทับใจหรือข้อเสนอแนะ',ty:'area'},
- {id:'staff',t:'ชื่อเซลล์ที่ดูแลวันนี้',n:'ให้เจ้าหน้าที่ช่วยพิมพ์',ty:'text',ph:'พิมพ์ชื่อเซลล์'}
+ {id:'staff',t:'ชื่อเซลล์ที่ดูแลวันนี้',n:'แตะเลือกชื่อ หรือพิมพ์เอง',ty:'text',ph:'พิมพ์ชื่อเซลล์'}
 ];
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -123,6 +123,7 @@ const opts=q=>typeof q.o==='string'?(q.o==='staff'?CONFIG.STAFF:proj[q.o]||[]):q
 const QS=Q.filter(q=>opts(q)===undefined||typeof q.o!=='string'||opts(q).length);
 if(proj.theme){document.documentElement.style.setProperty('--navy',proj.theme.primary);document.documentElement.style.setProperty('--gold',proj.theme.accent)}
 const field=q=>{
+ if(q.id==='staff')return `<input id="f-staff" type="text" placeholder="${esc(q.ph)}"><div class="pills" style="margin-top:8px">${(proj.staff||[]).map((n,i)=>`<input type="radio" name="pick-staff" id="ps-${i}" value="${esc(n)}" onchange="document.getElementById('f-staff').value=this.value"><label for="ps-${i}">${esc(n)}</label>`).join('')}</div>`;
  if(q.ty==='text'||q.ty==='tel')return `<input id="f-${q.id}" type="${q.ty}" placeholder="${esc(q.ph)}" ${q.ty==='tel'?'inputmode="tel" autocomplete="tel"':''}>`;
  if(q.ty==='area')return `<textarea id="f-${q.id}"></textarea>`;
  if(q.ty==='sel')return `<select id="f-${q.id}">${opts(q).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
