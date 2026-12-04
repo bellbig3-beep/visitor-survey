@@ -155,11 +155,10 @@ async function submit(e){
  try{
   const f=new URLSearchParams({project:projKey,projectName:proj.name,sheet:proj.short,lineUserId:profile.userId||'',lineName:profile.displayName||'',friend:String(friend),submittedAt:new Date().toISOString()});
   for(const k in a)f.append(k,String(a[k]));
-  const r=await fetch(CONFIG.HOOK_URL,{method:'POST',body:f}); // form-urlencoded = ไม่ติด CORS preflight
-  if(!r.ok)throw new Error('HTTP '+r.status);
+  await fetch(CONFIG.HOOK_URL,{method:'POST',mode:'no-cors',body:f}); // ส่งแบบ form ไม่ต้องรออ่านคำตอบ
   res={};
  }catch(err){btn.disabled=false;btn.textContent='ส่งแบบสอบถาม';app.insertAdjacentHTML('afterbegin',`<div class="card bad" style="display:block"><div class="err" style="display:block">ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือแจ้งเจ้าหน้าที่ (${esc(err.message)})</div></div>`);scrollTo(0,0);return}
- await toChat(a,res);
+ if(!WEB)await toChat(a,res);
  done(a,res);
 }
 function flex(a,res){
@@ -179,6 +178,7 @@ async function toChat(a,res){
  return 'fallback';
 }
 function done(a,res){
+ if(WEB){app.innerHTML=`<div class="center"><h2>ขอบคุณที่แวะมาเยี่ยมชม<br>${esc(proj.short)} ค่ะ</h2><p>เราได้รับข้อมูลเรียบร้อยแล้ว เจ้าหน้าที่จะติดต่อกลับเร็วๆ นี้</p>${proj.phone?`<p>โทร ${esc(proj.phone)}</p>`:''}</div>`;scrollTo(0,0);return}
  const ctx=(liff.getContext()||{}).type;
  const inChat=['utou','group','room'].includes(ctx);
  const msg=`${CONFIG.DONE_TEXT}\nโครงการ: ${proj.short}\nชื่อ: ${a.name}\nโทร: ${a.phone}`;
@@ -187,7 +187,10 @@ function done(a,res){
  ${inChat?`<button class="btn" id="cl">กลับไปที่แชท</button>`:`<a class="btn" href="${esc(oaUrl)}">กดเพื่อส่งยืนยันเข้าแชท LINE OA</a>`}</div>`;
  const cl=document.getElementById('cl');if(cl)cl.onclick=()=>liff.closeWindow();
 }
+// เปิดนอก LINE หรือยังไม่มี LIFF ID = โหมดเว็บ (บันทึกจริง แต่ไม่ได้ชื่อ LINE)
+const WEB=/^0+-/.test(CONFIG.LIFF_ID)||params.get('mode')==='web'||typeof liff==='undefined';
 (async()=>{
+ if(WEB){profile={userId:'',displayName:'เปิดผ่านเว็บ (ไม่ใช่ LINE)'};render();return}
  try{
   await liff.init({liffId:CONFIG.LIFF_ID});
   if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
