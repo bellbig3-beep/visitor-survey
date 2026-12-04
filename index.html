@@ -101,7 +101,7 @@ const Q=[
  {id:'contactBy',t:'สะดวกให้ติดต่อกลับทางไหน',ty:'multi',o:['LINE','โทรศัพท์']},
  {id:'likes',t:'ชอบอะไรในโครงการนี้',n:'เลือกได้หลายข้อ',ty:'multi',o:'likes'},
  {id:'note',t:'ความประทับใจหรือข้อเสนอแนะ',ty:'area'},
- {id:'staff',t:'ชื่อเซลล์ที่ดูแลวันนี้',n:'แตะเลือกชื่อ หรือพิมพ์เอง',ty:'text',ph:'พิมพ์ชื่อเซลล์'}
+ {id:'staff',t:'Sale ที่ดูแลวันนี้',ty:'one',o:'staff'}
 ];
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -119,11 +119,10 @@ document.getElementById('pname').textContent=proj.name;
  if(proj.photo){document.body.classList.add('wm');document.body.style.backgroundImage=`linear-gradient(rgba(247,245,240,.86),rgba(247,245,240,.93)),${u(proj.photo)}`}
  document.title=proj.name;}
 let profile=null,friend=null;
-const opts=q=>typeof q.o==='string'?(q.o==='staff'?CONFIG.STAFF:proj[q.o]||[]):q.o;
+const opts=q=>typeof q.o==='string'?(proj[q.o]||[]):q.o;
 const QS=Q.filter(q=>opts(q)===undefined||typeof q.o!=='string'||opts(q).length);
 if(proj.theme){document.documentElement.style.setProperty('--navy',proj.theme.primary);document.documentElement.style.setProperty('--gold',proj.theme.accent)}
 const field=q=>{
- if(q.id==='staff')return `<input id="f-staff" type="text" placeholder="${esc(q.ph)}"><div class="pills" style="margin-top:8px">${(proj.staff||[]).map((n,i)=>`<input type="radio" name="pick-staff" id="ps-${i}" value="${esc(n)}" onchange="document.getElementById('f-staff').value=this.value"><label for="ps-${i}">${esc(n)}</label>`).join('')}</div>`;
  if(q.ty==='text'||q.ty==='tel')return `<input id="f-${q.id}" type="${q.ty}" placeholder="${esc(q.ph)}" ${q.ty==='tel'?'inputmode="tel" autocomplete="tel"':''}>`;
  if(q.ty==='area')return `<textarea id="f-${q.id}"></textarea>`;
  if(q.ty==='sel')return `<select id="f-${q.id}">${opts(q).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
