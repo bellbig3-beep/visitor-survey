@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ลงทะเบียนเยี่ยมชมโครงการ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--navy:#0C1B42;--gold:#C9A24E;--green:#06c755}
+.bar small{color:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f7f5f0;color:#1c1c1c;font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+.nw{white-space:nowrap}
+.hA{background:var(--navy);text-align:center;padding:18px 16px 14px;color:#fff}
+.hA img{display:block;margin:0 auto 8px;max-width:190px;max-height:96px;width:auto;height:auto}
+.hA b,.hB b{display:block;font:600 19px/1.25 Prompt,sans-serif;color:var(--gold)}
+.hA small,.hB small{display:block;font-size:13px;color:#dfe3ee;margin-top:2px}
+.hB{position:relative;height:230px;background-position:center 40%;background-size:cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px}
+.hB::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,27,66,.92) 0%,rgba(12,27,66,.6) 22%,rgba(12,27,66,0) 45%,rgba(12,27,66,.2) 60%,rgba(12,27,66,.95) 100%)}
+.hB>*{position:relative}.hB img{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px}
+body.wm{background-attachment:fixed;background-position:center 85%;background-size:cover;background-repeat:no-repeat}
+body.wm .card{background:rgba(255,255,255,.92)}
+.bar{background:var(--navy);color:#fff;padding:16px 18px 14px;position:sticky;top:0;z-index:2}
+.bar h1{font:600 18px/1.2 Prompt,sans-serif;margin:0}.bar small{color:var(--gold)}
+main{padding:16px;max-width:560px;margin:0 auto}
+.card{background:#fff;border:1px solid #ece6d8;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.me{display:flex;gap:12px;align-items:center}
+.me img,.me .av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--gold);flex:none}
+.me small{display:block;color:#6a6a6a;font-size:13px}.ok{color:var(--green);font-size:13px;font-weight:600}
+.add{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+label.h{display:block;font-weight:600;font-size:15px;margin-bottom:8px}.n{font-weight:400;color:#7a7a7a;font-size:13px}.req{color:#c0392b}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d8d2c4;border-radius:10px;background:#fff;color:#1c1c1c}
+textarea{min-height:76px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label{border:1px solid #d8d2c4;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff;min-height:42px;display:inline-flex;align-items:center}
+.pills input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.pills input:focus-visible+label,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.err{color:#c0392b;font-size:13px;display:none;margin-top:6px}.card.bad{border-color:#c0392b}.card.bad .err{display:block}
+.pdpa{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#444}.pdpa input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.send{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--green);color:#fff;font:600 17px Prompt,sans-serif;cursor:pointer;margin:8px 0 24px}
+.send[disabled]{opacity:.6}
+.center{text-align:center;padding:48px 20px}.center h2{font:600 22px Prompt,sans-serif;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--navy);color:#fff;border:0;font:600 16px Prompt,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
+.rp{background:#fff4d6;color:#7a4b00;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<header id="hd" class="bar"><h1>ลงทะเบียนเยี่ยมชมโครงการ</h1><small id="pname">กำลังโหลด...</small></header>
+<main id="app"><div class="center">กำลังเชื่อมต่อบัญชี LINE...</div></main>
+<script>
+{
+/* ======== ตั้งค่า: แก้เฉพาะส่วนนี้ ======== */
+const CONFIG={
+  LIFF_ID:'0000000000-XXXXXXXX',                       // จาก LINE Developers > LIFF
+  HOOK_URL:'https://hooks.zapier.com/hooks/catch/29595596/C6e5HnCWe7G61Cd0J/', // จาก Zapier (Webhook รับข้อมูล)
+  DONE_TEXT:'ส่งแบบสอบถามเยี่ยมชมเรียบร้อย',           // ต้องตรงกับคีย์เวิร์ดตอบกลับอัตโนมัติใน OA Manager
+  // แต่ละโครงการมี QR ของตัวเอง: https://liff.line.me/<LIFF_ID>?project=<key>
+  // oa = Basic ID ของ LINE OA โครงการนั้น, theme = สีของโครงการ, คำตอบแยกแท็บในชีตตาม short
+  PROJECTS:{
+    sai4:{
+      name:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',short:'แกรนด์ เบอร์ลิงตัน เพชรเกษม-สาย 4',oa:'@siammasterpiece',
+      logo:'assets/sai4-logo.png',photo:'assets/sai4-house.jpg',header:'A', // header: 'A' = โลโก้, 'B' = รูปบ้าน
+      phone:'082-315-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
+      types:['บ้านเดี่ยว','บ้านแฝด'],
+      budgets:['ไม่เกิน 6 ล้าน','6-8 ล้าน','8-10 ล้าน','10-12 ล้าน','มากกว่า 12 ล้าน'],
+      likes:['ระบบกรองฝุ่น PM 2.5 และกรองน้ำทั้งหลัง','คลับเฮาส์และสระว่ายน้ำระบบเกลือ','ฟิตเนสและ Co-Working 24 ชม.','แบบบ้าน Modern Classic Luxury','ทำเลการเดินทาง','ราคาและโปรโมชัน']
+    },
+    rama3:{
+      name:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',title:['เบอร์ลิงตัน คอลเล็กชัน','สุขสวัสดิ์-พระราม 3'],short:'เบอร์ลิงตัน คอลเล็กชัน สุขสวัสดิ์-พระราม 3',oa:'@burlington',
+      logo:'assets/burlington-logo.png',photo:'assets/phutthabucha-photo.jpg',header:'A',
+      phone:'083-912-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
+      types:['บ้านแฝด THEODORE','ทาวน์โฮม CAMBRIDGE','ทาวน์โฮม BIRMINGHAM','ทาวน์โฮม HAMPTON','ยังไม่แน่ใจ'],
+      budgets:['ไม่เกิน 4 ล้าน','4-5 ล้าน','5-7 ล้าน','7-10 ล้าน','มากกว่า 10 ล้าน'],
+      likes:['Club House ฟิตเนส ห้องอเนกประสงค์ 24 ชม.','บ้านปลอดฝุ่น ระบบเติมอากาศกรอง PM','Smart Home คุมผ่านมือถือ','เพดานสูงสุด 3.8 ม.','รปภ. 24 ชม.','ใกล้รถไฟฟ้าสายสีม่วง สถานีบางปะกอก','ราคาและโปรโมชัน']
+    },
+    phutthabucha:{
+      name:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',short:'เบอร์ลิงตัน สุขสวัสดิ์-พุทธบูชา',oa:'@burlington',
+      logo:'assets/burlington-logo.png',photo:'assets/phutthabucha-photo.jpg',header:'A',
+      phone:'083-912-9999',theme:{primary:'#0C1B42',accent:'#C9A24E'},
+      types:['อาคารพาณิชย์ SHOPHOUSE','ทาวน์โฮม CAMBRIDGE','ทาวน์โฮม BIRMINGHAM','ทาวน์โฮม HAMPTON','ยังไม่แน่ใจ'],
+      budgets:['ไม่เกิน 4 ล้าน','4-5 ล้าน','5-7 ล้าน','7-9 ล้าน','มากกว่า 9 ล้าน'],
+      likes:['คลับเฮาส์ สระว่ายน้ำระบบเกลือ ฟิตเนส','สวนสไตล์ยุโรป สนามเด็กเล่น ลู่วิ่ง','อาคารพาณิชย์โถงสูง 4.8 ม.','Smart Home และกรองฝุ่น PM (ทาวน์โฮม)','ใกล้รถไฟฟ้าสายสีม่วง สถานีบางปะกอก','ทำเลเหมาะค้าขาย','ราคาและโปรโมชัน']
+    }
+  },
+  STAFF:['ไม่ทราบ','เจ้าหน้าที่ 1','เจ้าหน้าที่ 2','เจ้าหน้าที่ 3']
+};
+/* ========================================= */
+const Q=[
+ {id:'name',t:'ชื่อ-นามสกุล',ty:'text',r:1,ph:'เช่น สมหญิง ใจดี'},
+ {id:'phone',t:'เบอร์โทรศัพท์',ty:'tel',r:1,ph:'08x-xxx-xxxx'},
+ {id:'source',t:'รู้จักโครงการจากช่องทางไหน',n:'เลือกได้หลายข้อ',ty:'multi',r:1,o:['Facebook','TikTok','Google หรือเว็บไซต์','LINE','ป้ายโฆษณา','ขับรถผ่าน','เพื่อนหรือคนรู้จักแนะนำ','งานบ้านและคอนโด','อื่นๆ']},
+ {id:'houseType',t:'สนใจบ้านแบบไหน',ty:'one',r:1,o:'types'},
+ {id:'budget',t:'งบประมาณที่ตั้งไว้',ty:'one',r:1,o:'budgets'},
+ {id:'timeline',t:'วางแผนจะซื้อเมื่อไหร่',ty:'one',r:1,o:['ภายใน 1 เดือน','1-3 เดือน','3-6 เดือน','6-12 เดือน','ยังไม่แน่ใจ']},
+ {id:'purpose',t:'ซื้อเพื่อ',ty:'one',o:['อยู่เอง','ขยายครอบครัว','ให้พ่อแม่หรือลูก','ลงทุนหรือปล่อยเช่า','ค้าขายหรือทำธุรกิจ']},
+ {id:'area',t:'ตอนนี้พักอาศัยหรือทำงานแถวไหน',ty:'text',ph:'เช่น บางขุนเทียน, ราษฎร์บูรณะ'},
+ {id:'income',t:'รายได้ครอบครัวต่อเดือน (บาท)',ty:'one',o:['ไม่เกิน 30,000','30,001-50,000','50,001-80,000','80,001-150,000','มากกว่า 150,000']},
+ {id:'loan',t:'อยากให้ช่วยประเมินสินเชื่อไหม',ty:'one',o:['อยากให้ช่วย','ไม่ต้อง','ซื้อเงินสด']},
+ {id:'contactBy',t:'สะดวกให้ติดต่อกลับทางไหน',ty:'multi',o:['LINE','โทรศัพท์']},
+ {id:'likes',t:'ชอบอะไรในโครงการนี้',n:'เลือกได้หลายข้อ',ty:'multi',o:'likes'},
+ {id:'note',t:'ความประทับใจหรือข้อเสนอแนะ',ty:'area'},
+ {id:'staff',t:'เจ้าหน้าที่ที่ดูแลวันนี้',n:'ให้เจ้าหน้าที่ช่วยเลือก',ty:'sel',o:'staff'}
+];
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params=new URLSearchParams(location.search);
+const pkey=params.get('project')||(params.get('liff.state')||'').replace(/.*project=([^&]+).*/,'$1');
+const proj=CONFIG.PROJECTS[pkey]||Object.values(CONFIG.PROJECTS)[0];
+const projKey=CONFIG.PROJECTS[pkey]?pkey:Object.keys(CONFIG.PROJECTS)[0];
+document.getElementById('pname').textContent=proj.name;
+{const hd=document.getElementById('hd'),u=v=>`url("${encodeURI(v)}")`;
+ if(proj.logo||proj.photo){
+  hd.className=proj.header==='B'&&proj.photo?'hB':'hA';
+  if(hd.className==='hB')hd.style.backgroundImage=u(proj.photo);
+  hd.innerHTML=`${proj.logo?`<img src="${esc(proj.logo)}" alt="">`:''}<b>${(proj.title||[proj.name]).map(t=>`<span class="nw">${esc(t)}</span>`).join('<br>')}</b><small>แบบสอบถามเยี่ยมชมโครงการ</small>`;
+ }
+ if(proj.photo){document.body.classList.add('wm');document.body.style.backgroundImage=`linear-gradient(rgba(247,245,240,.86),rgba(247,245,240,.93)),${u(proj.photo)}`}
+ document.title=proj.name;}
+let profile=null,friend=null;
+const opts=q=>typeof q.o==='string'?(q.o==='staff'?CONFIG.STAFF:proj[q.o]||[]):q.o;
+const QS=Q.filter(q=>opts(q)===undefined||typeof q.o!=='string'||opts(q).length);
+if(proj.theme){document.documentElement.style.setProperty('--navy',proj.theme.primary);document.documentElement.style.setProperty('--gold',proj.theme.accent)}
+const field=q=>{
+ if(q.ty==='text'||q.ty==='tel')return `<input id="f-${q.id}" type="${q.ty}" placeholder="${esc(q.ph)}" ${q.ty==='tel'?'inputmode="tel" autocomplete="tel"':''}>`;
+ if(q.ty==='area')return `<textarea id="f-${q.id}"></textarea>`;
+ if(q.ty==='sel')return `<select id="f-${q.id}">${opts(q).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ const m=q.ty==='multi';
+ return `<div class="pills">${opts(q).map((o,i)=>`<input type="${m?'checkbox':'radio'}" name="f-${q.id}" id="f-${q.id}-${i}" value="${esc(o)}"><label for="f-${q.id}-${i}">${esc(o)}</label>`).join('')}</div>`;
+};
+function render(){
+ app.innerHTML=`<div class="card me">${profile.pictureUrl?`<img src="${esc(profile.pictureUrl)}" alt="">`:'<div class="av"></div>'}<div><span class="ok">เชื่อมบัญชี LINE แล้ว</span><strong>${esc(profile.displayName)}</strong><small>ชื่อและรหัสผู้ใช้ LINE แนบให้อัตโนมัติ</small>
+ ${friend===false?`<a class="add" href="https://line.me/R/ti/p/${encodeURIComponent(proj.oa)}">เพิ่มเพื่อน LINE OA ของโครงการ</a>`:''}</div></div>
+ <form id="fm" novalidate>${QS.map(q=>`<div class="card" id="q-${q.id}"><label class="h" for="f-${q.id}">${esc(q.t)}${q.r?' <span class="req">*</span>':''}${q.n?` <span class="n">(${esc(q.n)})</span>`:''}</label>${field(q)}<div class="err">กรุณาตอบข้อนี้</div></div>`).join('')}
+ <div class="card" id="q-pdpa"><label class="pdpa"><input type="checkbox" id="f-pdpa"><span>ยินยอมให้บริษัทเก็บและใช้ข้อมูลนี้เพื่อติดต่อกลับและแจ้งข้อมูลโครงการ ตามนโยบายความเป็นส่วนตัว <span class="req">*</span></span></label><div class="err">กรุณากดยินยอมก่อนส่ง</div></div>
+ <button class="send" type="submit">ส่งแบบสอบถาม</button></form>`;
+ document.getElementById('fm').onsubmit=submit;
+}
+function read(){
+ const a={};
+ for(const q of QS){
+  if(['text','tel','area','sel'].includes(q.ty))a[q.id]=document.getElementById('f-'+q.id).value.trim();
+  else{const c=[...app.querySelectorAll(`input[name="f-${q.id}"]:checked`)].map(i=>i.value);a[q.id]=q.ty==='multi'?c.join(', '):(c[0]||'')}
+ }
+ a.pdpa=document.getElementById('f-pdpa').checked;return a;
+}
+async function submit(e){
+ e.preventDefault();const a=read();let first=null;
+ for(const q of QS){let bad=q.r&&!a[q.id];if(q.id==='phone'&&a.phone&&a.phone.replace(/\D/g,'').length<9)bad=true;const b=document.getElementById('q-'+q.id);b.classList.toggle('bad',!!bad);if(bad&&!first)first=b}
+ const pb=document.getElementById('q-pdpa');pb.classList.toggle('bad',!a.pdpa);if(!a.pdpa&&!first)first=pb;
+ if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const btn=app.querySelector('.send');btn.disabled=true;btn.textContent='กำลังส่ง...';
+ let res;
+ try{
+  const f=new URLSearchParams({project:projKey,projectName:proj.name,sheet:proj.short,lineUserId:profile.userId||'',lineName:profile.displayName||'',friend:String(friend),submittedAt:new Date().toISOString()});
+  for(const k in a)f.append(k,String(a[k]));
+  const r=await fetch(CONFIG.HOOK_URL,{method:'POST',body:f}); // form-urlencoded = ไม่ติด CORS preflight
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  res={};
+ }catch(err){btn.disabled=false;btn.textContent='ส่งแบบสอบถาม';app.insertAdjacentHTML('afterbegin',`<div class="card bad" style="display:block"><div class="err" style="display:block">ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือแจ้งเจ้าหน้าที่ (${esc(err.message)})</div></div>`);scrollTo(0,0);return}
+ await toChat(a,res);
+ done(a,res);
+}
+function flex(a,res){
+ const row=(k,v)=>({type:'box',layout:'baseline',spacing:'md',contents:[{type:'text',text:k,size:'sm',color:'#888888',flex:3},{type:'text',text:String(v||'-'),size:'sm',color:'#222222',flex:7,wrap:true,align:'end'}]});
+ const body=[];
+ if(res.visitNo>1)body.push({type:'box',layout:'vertical',backgroundColor:'#FFF4D6',cornerRadius:'8px',paddingAll:'8px',margin:'none',contents:[{type:'text',text:`ลูกค้าเคยมาแล้ว · ครั้งที่ ${res.visitNo} · ครั้งก่อน ${res.lastVisit}${res.lastStaff?' ('+res.lastStaff+')':''}`,size:'xs',color:'#7A4B00',weight:'bold',wrap:true}]});
+ body.push(row('โครงการ',proj.short),row('ชื่อ',a.name),row('โทร',a.phone),row('สนใจ',a.houseType),row('งบ',a.budget),row('ซื้อเมื่อ',a.timeline),row('รู้จักจาก',a.source),row('เจ้าหน้าที่',a.staff));
+ return {type:'flex',altText:`แบบสอบถามเยี่ยมชม: ${a.name}`.slice(0,390),contents:{type:'bubble',size:'mega',
+  header:{type:'box',layout:'vertical',backgroundColor:proj.theme.primary,paddingAll:'14px',contents:[{type:'text',text:'แบบสอบถามเยี่ยมชมโครงการ',size:'xs',color:proj.theme.accent},{type:'text',text:a.name,size:'lg',color:'#FFFFFF',weight:'bold',wrap:true}]},
+  body:{type:'box',layout:'vertical',spacing:'sm',paddingAll:'14px',contents:body}}};
+}
+async function toChat(a,res){
+ const ctx=liff.getContext()||{};
+ if(['utou','group','room'].includes(ctx.type)&&liff.isApiAvailable('sendMessages')){
+  try{await liff.sendMessages([flex(a,res),{type:'text',text:CONFIG.DONE_TEXT}]);return 'sent'}catch(e){}
+ }
+ return 'fallback';
+}
+function done(a,res){
+ const ctx=(liff.getContext()||{}).type;
+ const inChat=['utou','group','room'].includes(ctx);
+ const msg=`${CONFIG.DONE_TEXT}\nโครงการ: ${proj.short}\nชื่อ: ${a.name}\nโทร: ${a.phone}`;
+ const oaUrl=`https://line.me/R/oaMessage/${encodeURIComponent(proj.oa)}/?${encodeURIComponent(msg)}`;
+ app.innerHTML=`<div class="center"><h2>ขอบคุณที่แวะมาเยี่ยมชม<br>${esc(proj.short)} ค่ะ</h2><p>เราได้รับข้อมูลเรียบร้อยแล้ว เจ้าหน้าที่จะติดต่อกลับเร็วๆ นี้</p>${proj.phone?`<p>โทร ${esc(proj.phone)}</p>`:''}
+ ${inChat?`<button class="btn" id="cl">กลับไปที่แชท</button>`:`<a class="btn" href="${esc(oaUrl)}">กดเพื่อส่งยืนยันเข้าแชท LINE OA</a>`}</div>`;
+ const cl=document.getElementById('cl');if(cl)cl.onclick=()=>liff.closeWindow();
+}
+(async()=>{
+ try{
+  await liff.init({liffId:CONFIG.LIFF_ID});
+  if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+  profile=await liff.getProfile();
+  try{friend=(await liff.getFriendship()).friendFlag}catch(e){friend=null}
+  render();
+ }catch(e){app.innerHTML=`<div class="center"><h2>เปิดฟอร์มไม่สำเร็จ</h2><p>กรุณาเปิดลิงก์นี้ในแอป LINE หรือแจ้งเจ้าหน้าที่</p><p style="color:#999;font-size:13px">${esc(e.message)}</p></div>`}
+})();
+}
+</script>
+</body>
+</html>
