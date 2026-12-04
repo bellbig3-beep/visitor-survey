@@ -101,7 +101,7 @@ const Q=[
  {id:'contactBy',t:'สะดวกให้ติดต่อกลับทางไหน',ty:'multi',o:['LINE','โทรศัพท์']},
  {id:'likes',t:'ชอบอะไรในโครงการนี้',n:'เลือกได้หลายข้อ',ty:'multi',o:'likes'},
  {id:'note',t:'ความประทับใจหรือข้อเสนอแนะ',ty:'area'},
- {id:'staff',t:'Sale ที่ดูแลวันนี้',ty:'one',o:'staff'}
+ {id:'staff',t:'เจ้าหน้าที่ฝ่ายขายที่ดูแลคุณวันนี้',ty:'sel',o:'staff',ph:'แตะเพื่อเลือกชื่อ'}
 ];
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,7 +125,7 @@ if(proj.theme){document.documentElement.style.setProperty('--navy',proj.theme.pr
 const field=q=>{
  if(q.ty==='text'||q.ty==='tel')return `<input id="f-${q.id}" type="${q.ty}" placeholder="${esc(q.ph)}" ${q.ty==='tel'?'inputmode="tel" autocomplete="tel"':''}>`;
  if(q.ty==='area')return `<textarea id="f-${q.id}"></textarea>`;
- if(q.ty==='sel')return `<select id="f-${q.id}">${opts(q).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ if(q.ty==='sel')return `<select id="f-${q.id}">${q.ph?`<option value="">${esc(q.ph)}</option>`:''}${opts(q).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
  const m=q.ty==='multi';
  return `<div class="pills">${opts(q).map((o,i)=>`<input type="${m?'checkbox':'radio'}" name="f-${q.id}" id="f-${q.id}-${i}" value="${esc(o)}"><label for="f-${q.id}-${i}">${esc(o)}</label>`).join('')}</div>`;
 };
