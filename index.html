@@ -130,8 +130,8 @@ const field=q=>{
  return `<div class="pills">${opts(q).map((o,i)=>`<input type="${m?'checkbox':'radio'}" name="f-${q.id}" id="f-${q.id}-${i}" value="${esc(o)}"><label for="f-${q.id}-${i}">${esc(o)}</label>`).join('')}</div>`;
 };
 function render(){
- app.innerHTML=`<div class="card me">${profile.pictureUrl?`<img src="${esc(profile.pictureUrl)}" alt="">`:'<div class="av"></div>'}<div><span class="ok">เชื่อมบัญชี LINE แล้ว</span><strong>${esc(profile.displayName)}</strong><small>ชื่อและรหัสผู้ใช้ LINE แนบให้อัตโนมัติ</small>
- ${friend===false?`<a class="add" href="https://line.me/R/ti/p/${encodeURIComponent(proj.oa)}">เพิ่มเพื่อน LINE OA ของโครงการ</a>`:''}</div></div>
+ app.innerHTML=`${WEB?'':`<div class="card me">${profile.pictureUrl?`<img src="${esc(profile.pictureUrl)}" alt="">`:'<div class="av"></div>'}<div><span class="ok">เชื่อมบัญชี LINE แล้ว</span><strong>${esc(profile.displayName)}</strong><small>ชื่อและรหัสผู้ใช้ LINE แนบให้อัตโนมัติ</small>
+ ${friend===false?`<a class="add" href="https://line.me/R/ti/p/${encodeURIComponent(proj.oa)}">เพิ่มเพื่อน LINE OA ของโครงการ</a>`:''}</div></div>`}
  <form id="fm" novalidate>${QS.map(q=>`<div class="card" id="q-${q.id}"><label class="h" for="f-${q.id}">${esc(q.t)}${q.r?' <span class="req">*</span>':''}${q.n?` <span class="n">(${esc(q.n)})</span>`:''}</label>${field(q)}<div class="err">กรุณาตอบข้อนี้</div></div>`).join('')}
  <div class="card" id="q-pdpa"><label class="pdpa"><input type="checkbox" id="f-pdpa"><span>ยินยอมให้บริษัทเก็บและใช้ข้อมูลนี้เพื่อติดต่อกลับและแจ้งข้อมูลโครงการ ตามนโยบายความเป็นส่วนตัว <span class="req">*</span></span></label><div class="err">กรุณากดยินยอมก่อนส่ง</div></div>
  <button class="send" type="submit">ส่งแบบสอบถาม</button></form>`;
